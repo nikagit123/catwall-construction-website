@@ -1,0 +1,135 @@
+[
+  {
+    "id": "PR-01",
+    "name": "Koshi",
+    "nepaliName": "कोशी",
+    "sortOrder": 1,
+    "districts": [
+      { "id": "DIS-BHO", "name": "Bhojpur" },
+      { "id": "DIS-DHA", "name": "Dhankuta" },
+      { "id": "DIS-ILA", "name": "Ilam" },
+      { "id": "DIS-JHA", "name": "Jhapa" },
+      { "id": "DIS-KHO", "name": "Khotang" },
+      { "id": "DIS-MOR", "name": "Morang" },
+      { "id": "DIS-OKH", "name": "Okhaldhunga" },
+      { "id": "DIS-PAN", "name": "Panchthar" },
+      { "id": "DIS-SAN", "name": "Sankhuwasabha" },
+      { "id": "DIS-SOL", "name": "Solukhumbu" },
+      { "id": "DIS-SUN", "name": "Sunsari" },
+      { "id": "DIS-TAP", "name": "Taplejung" },
+      { "id": "DIS-TER", "name": "Terhathum" },
+      { "id": "DIS-UDA", "name": "Udayapur" }
+    ]
+  },
+  {
+    "id": "PR-02",
+    "name": "Madhesh",
+    "nepaliName": "मधेश",
+    "sortOrder": 2,
+    "districts": [
+      { "id": "DIS-SAP", "name": "Saptari" },
+      { "id": "DIS-SIR", "name": "Siraha" },
+      { "id": "DIS-DHA2", "name": "Dhanusha" },
+      { "id": "DIS-MAH", "name": "Mahottari" },
+      { "id": "DIS-SAR", "name": "Sarlahi" },
+      { "id": "DIS-RAU", "name": "Rautahat" },
+      { "id": "DIS-BAR", "name": "Bara" },
+      { "id": "DIS-PAR", "name": "Parsa" }
+    ]
+  },
+  {
+    "id": "PR-03",
+    "name": "Bagmati",
+    "nepaliName": "बागमती",
+    "sortOrder": 3,
+    "districts": [
+      { "id": "DIS-KTM", "name": "Kathmandu" },
+      { "id": "DIS-LAL", "name": "Lalitpur" },
+      { "id": "DIS-BHA", "name": "Bhaktapur" },
+      { "id": "DIS-KAV", "name": "Kavrepalanchok" },
+      { "id": "DIS-SIN", "name": "Sindhupalchok" },
+      { "id": "DIS-RAS", "name": "Rasuwa" },
+      { "id": "DIS-NUW", "name": "Nuwakot" },
+      { "id": "DIS-DHA3", "name": "Dhading" },
+      { "id": "DIS-MAK", "name": "Makwanpur" },
+      { "id": "DIS-CHI", "name": "Chitwan" },
+      { "id": "DIS-DOL", "name": "Dolakha" },
+      { "id": "DIS-RAM", "name": "Ramechhap" },
+      { "id": "DIS-SIN2", "name": "Sindhuli" }
+    ]
+  },
+  {
+    "id": "PR-04",
+    "name": "Gandaki",
+    "nepaliName": "गण्डकी",
+    "sortOrder": 4,
+    "districts": [
+      { "id": "DIS-KAS", "name": "Kaski" },
+      { "id": "DIS-GOR", "name": "Gorkha" },
+      { "id": "DIS-LAM", "name": "Lamjung" },
+      { "id": "DIS-TAN", "name": "Tanahun" },
+      { "id": "DIS-SYA", "name": "Syangja" },
+      { "id": "DIS-PAR2", "name": "Parbat" },
+      { "id": "DIS-BAG", "name": "Baglung" },
+      { "id": "DIS-MYA", "name": "Myagdi" },
+      { "id": "DIS-MUS", "name": "Mustang" },
+      { "id": "DIS-MAN", "name": "Manang" },
+      { "id": "DIS-NAW", "name": "Nawalpur" }
+    ]
+  },
+  {
+    "id": "PR-05",
+    "name": "Lumbini",
+    "nepaliName": "लुम्बिनी",
+    "sortOrder": 5,
+    "districts": [
+      { "id": "DIS-RUP", "name": "Rupandehi" },
+      { "id": "DIS-KAP", "name": "Kapilvastu" },
+      { "id": "DIS-PAR3", "name": "Parasi" },
+      { "id": "DIS-PAL", "name": "Palpa" },
+      { "id": "DIS-ARG", "name": "Arghakhanchi" },
+      { "id": "DIS-GUL", "name": "Gulmi" },
+      { "id": "DIS-DAN", "name": "Dang" },
+      { "id": "DIS-BAN", "name": "Banke" },
+      { "id": "DIS-BAR2", "name": "Bardiya" },
+      { "id": "DIS-PYU", "name": "Pyuthan" },
+      { "id": "DIS-ROL", "name": "Rolpa" },
+      { "id": "DIS-RUK", "name": "Eastern Rukum" }
+    ]
+  },
+  {
+    "id": "PR-06",
+    "name": "Karnali",
+    "nepaliName": "कर्णाली",
+    "sortOrder": 6,
+    "districts": [
+      { "id": "DIS-SUR", "name": "Surkhet" },
+      { "id": "DIS-DAI", "name": "Dailekh" },
+      { "id": "DIS-JAJ", "name": "Jajarkot" },
+      { "id": "DIS-SAL", "name": "Salyan" },
+      { "id": "DIS-RUK2", "name": "Western Rukum" },
+      { "id": "DIS-JUM", "name": "Jumla" },
+      { "id": "DIS-KAL", "name": "Kalikot" },
+      { "id": "DIS-MUG", "name": "Mugu" },
+      { "id": "DIS-HUM", "name": "Humla" },
+      { "id": "DIS-DOL2", "name": "Dolpa" }
+    ]
+  },
+  {
+    "id": "PR-07",
+    "name": "Sudurpashchim",
+    "nepaliName": "सुदूरपश्चिम",
+    "sortOrder": 7,
+    "districts": [
+      { "id": "DIS-KAI", "name": "Kailali" },
+      { "id": "DIS-KAN", "name": "Kanchanpur" },
+      { "id": "DIS-DAD", "name": "Dadeldhura" },
+      { "id": "DIS-BAI", "name": "Baitadi" },
+      { "id": "DIS-DAR", "name": "Darchula" },
+      { "id": "DIS-DOT", "name": "Doti" },
+      { "id": "DIS-ACH", "name": "Achham" },
+      { "id": "DIS-BAJ", "name": "Bajhang" },
+      { "id": "DIS-BAJ2", "name": "Bajura" }
+    ]
+  }
+]

@@ -1,0 +1,378 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// 1. Authentication & Users
+model User {
+  id           String        @id @default(cuid())
+  email        String        @unique
+  passwordHash String
+  name         String
+  role         String        @default("ADMIN") // ADMIN, EDITOR
+  isActive     Boolean       @default(true)
+  lastLoginAt  DateTime?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  articles     Article[]
+  auditLogs    AuditLog[]
+  enquiryNotes EnquiryNote[]
+}
+
+// 2. Global Site Configuration
+model Setting {
+  id                   String   @id @default("global")
+  businessName         String   @default("CATWALL")
+  tagline              String   @default("Build Your Dreams")
+  phone                String   @default("[PLACEHOLDER: +977 1 XXXXXXX]")
+  whatsappNumber       String   @default("9800000000")
+  whatsappMessage      String   @default("Hello CATWALL, I am interested in your construction and interior services. I would like to discuss a project.")
+  email                String   @default("info@catwall.com.np")
+  officeAddress        String   @default("[PLACEHOLDER: Kathmandu, Nepal]")
+  operatingLocations   String   @default("[\"Kathmandu\", \"Lalitpur\", \"Bhaktapur\", \"Pokhara\"]")
+  socialLinks          String   @default("{\"facebook\": \"\", \"instagram\": \"\", \"linkedin\": \"\"}")
+  calculatorDisclaimer String   @default("All displayed amounts are indicative estimates based on the information provided. Final project costs are subject to detailed assessment, specifications, materials and an official quotation from CATWALL.")
+  unitConversionFactor Float    @default(10.7639)
+  updatedAt            DateTime @updatedAt
+}
+
+// 3. Hero Carousel Slides
+model HeroSlide {
+  id               String   @id @default(cuid())
+  headline         String   @default("Building Spaces. Creating Legacies.")
+  subtitle         String?
+  imageUrl         String
+  altText          String
+  ctaPrimaryText   String   @default("Explore Our Projects")
+  ctaPrimaryLink   String   @default("/projects")
+  ctaSecondaryText String   @default("Start Your Project")
+  ctaSecondaryLink String   @default("/contact")
+  sortOrder        Int      @default(0)
+  isActive         Boolean  @default(true)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+// 4. Core Services
+model Service {
+  id               String   @id @default(cuid())
+  title            String   @unique
+  slug             String   @unique
+  shortDescription String
+  fullDescription  String
+  scopeBullets     String   // JSON string array
+  imageUrl         String
+  iconName         String?
+  sortOrder        Int      @default(0)
+  isActive         Boolean  @default(true)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+// 5. Portfolio Categories
+model ProjectCategory {
+  id          String    @id @default(cuid())
+  name        String    @unique
+  slug        String    @unique
+  description String?
+  projects    Project[]
+}
+
+// 6. Portfolio Projects
+model Project {
+  id                 String           @id @default(cuid())
+  title              String
+  slug               String           @unique
+  categoryId         String
+  coverImageUrl      String
+  provinceId         String?
+  districtId         String?
+  locationArea       String
+  completionYear     Int
+  areaValue          Float
+  areaUnit           String           @default("sq ft")
+  servicesProvided   String           // JSON string array
+  overview           String
+  clientRequirements String?
+  designPlanning     String?
+  executionProcess   String?
+  finalOutcome       String?
+  featured           Boolean          @default(false)
+  published          Boolean          @default(false)
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+
+  category           ProjectCategory  @relation(fields: [categoryId], references: [id])
+  province           Province?        @relation(fields: [provinceId], references: [id])
+  district           District?        @relation(fields: [districtId], references: [id])
+  images             ProjectImage[]
+  caseStudy          CaseStudy?
+}
+
+// 7. Project Gallery Images
+model ProjectImage {
+  id        String   @id @default(cuid())
+  projectId String
+  imageUrl  String
+  caption   String?
+  altText   String
+  sortOrder Int      @default(0)
+
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+// 8. Project Case Studies & Before/After
+model CaseStudy {
+  id             String   @id @default(cuid())
+  projectId      String   @unique
+  challenge      String
+  solution       String
+  results        String
+  beforeImageUrl String?
+  afterImageUrl  String?
+  beforeLabel    String   @default("Before")
+  afterLabel     String   @default("After")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  project        Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+// 9. Central Media Assets
+model Media {
+  id         String   @id @default(cuid())
+  fileName   String
+  storedKey  String   @unique
+  fileUrl    String
+  mimeType   String
+  sizeBytes  Int
+  altText    String
+  uploadedBy String?
+  createdAt  DateTime @default(now())
+}
+
+// 10. Blog Categories
+model BlogCategory {
+  id       String    @id @default(cuid())
+  name     String    @unique
+  slug     String    @unique
+  articles Article[]
+}
+
+// 11. Blog Articles
+model Article {
+  id                 String       @id @default(cuid())
+  title              String
+  slug               String       @unique
+  categoryId         String
+  coverImageUrl      String
+  excerpt            String
+  content            String
+  readingTimeMinutes Int          @default(5)
+  seoTitle           String?
+  seoDescription     String?
+  authorId           String?
+  published          Boolean      @default(false)
+  publishedAt        DateTime?
+  createdAt          DateTime     @default(now())
+  updatedAt          DateTime     @updatedAt
+
+  category           BlogCategory @relation(fields: [categoryId], references: [id])
+  author             User?        @relation(fields: [authorId], references: [id])
+}
+
+// 12. Pricing Categories (Cost Calculator)
+model PricingCategory {
+  id               String            @id @default(cuid())
+  name             String            @unique
+  slug             String            @unique
+  isActive         Boolean           @default(true)
+  sortOrder        Int               @default(0)
+
+  rates            PricingRate[]
+  calculatorFields CalculatorField[]
+  estimates        EstimateRecord[]
+}
+
+// 13. Pricing Tiers (Standard, Premium, Luxury)
+model PricingTier {
+  id          String        @id @default(cuid())
+  name        String
+  slug        String        @unique
+  description String?
+  sortOrder   Int           @default(0)
+
+  rates       PricingRate[]
+  estimates   EstimateRecord[]
+}
+
+// 14. Pricing Base Rates
+model PricingRate {
+  id          String          @id @default(cuid())
+  categoryId  String
+  tierId      String
+  ratePerSqFt Float           @default(0.0)
+  spread      Float           @default(0.10)
+  needsReview Boolean         @default(true)
+  version     Int             @default(1)
+  updatedAt   DateTime        @updatedAt
+
+  category    PricingCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  tier        PricingTier     @relation(fields: [tierId], references: [id], onDelete: Cascade)
+
+  @@unique([categoryId, tierId, version])
+}
+
+// 15. Additional Charges & Options
+model AdditionalCharge {
+  id          String   @id @default(cuid())
+  name        String
+  code        String   @unique
+  chargeType  String   @default("PER_SQFT") // PER_SQFT, FIXED_LUMP_SUM, PERCENTAGE
+  value       Float    @default(0.0)
+  isActive    Boolean  @default(true)
+  needsReview Boolean  @default(true)
+}
+
+// 16. Calculator Dynamic Step 4 Fields
+model CalculatorField {
+  id           String          @id @default(cuid())
+  categoryId   String
+  label        String
+  fieldKey     String
+  fieldType    String          @default("SELECT") // SELECT, NUMBER, BOOLEAN, RADIO
+  options      String?         // JSON array of options
+  defaultValue String?
+  sortOrder    Int             @default(0)
+  isRequired   Boolean         @default(false)
+
+  category     PricingCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+}
+
+// 17. Estimate Records Audit
+model EstimateRecord {
+  id                 String          @id @default(cuid())
+  referenceCode      String          @unique
+  categoryId         String
+  tierId             String
+  areaInput          Float
+  areaUnit           String
+  areaSqFt           Float
+  selectedOptions    String          // JSON object
+  ratePerSqFt        Float
+  baseEstimateNpr    Float
+  additionalCostNpr  Float
+  totalEstimateNpr   Float
+  minRangeNpr        Float
+  maxRangeNpr        Float
+  rateVersion        Int
+  createdAt          DateTime        @default(now())
+
+  category           PricingCategory @relation(fields: [categoryId], references: [id])
+  tier               PricingTier     @relation(fields: [tierId], references: [id])
+  enquiries          Enquiry[]
+}
+
+// 18. Customer Enquiries
+model Enquiry {
+  id                     String              @id @default(cuid())
+  referenceNumber        String              @unique
+  projectType            String
+  provinceId             String?
+  districtId             String?
+  locationArea           String
+  areaValue              Float?
+  areaUnit               String?
+  projectStatus          String
+  description            String
+  preferredStyle         String?
+  budgetRange            String?
+  expectedStartDate      String?
+  floorsCount            Int?
+  fullName               String
+  email                  String
+  phone                  String
+  company                String?
+  preferredContactMethod String              @default("PHONE") // PHONE, WHATSAPP, EMAIL
+  status                 String              @default("NEW")   // NEW, CONTACTED, CONSULTATION_SCHEDULED, ESTIMATION_IN_PROGRESS, PROPOSAL_SENT, CONVERTED, CLOSED
+  estimateRecordId       String?
+  ipAddress              String?
+  userAgent              String?
+  createdAt              DateTime            @default(now())
+  updatedAt              DateTime            @updatedAt
+
+  province               Province?           @relation(fields: [provinceId], references: [id])
+  district               District?           @relation(fields: [districtId], references: [id])
+  estimateRecord         EstimateRecord?     @relation(fields: [estimateRecordId], references: [id])
+  attachments            EnquiryAttachment[]
+  notes                  EnquiryNote[]
+}
+
+// 19. Enquiry File Attachments
+model EnquiryAttachment {
+  id               String   @id @default(cuid())
+  enquiryId        String
+  originalFileName String
+  storedKey        String
+  fileUrl          String
+  mimeType         String
+  sizeBytes        Int
+  createdAt        DateTime @default(now())
+
+  enquiry          Enquiry  @relation(fields: [enquiryId], references: [id], onDelete: Cascade)
+}
+
+// 20. Enquiry CRM Notes
+model EnquiryNote {
+  id        String   @id @default(cuid())
+  enquiryId String
+  authorId  String
+  content   String
+  createdAt DateTime @default(now())
+
+  enquiry   Enquiry  @relation(fields: [enquiryId], references: [id], onDelete: Cascade)
+  author    User     @relation(fields: [authorId], references: [id])
+}
+
+// 21. Nepal Geography - Provinces
+model Province {
+  id         String     @id
+  name       String     @unique
+  nepaliName String?
+  sortOrder  Int        @default(0)
+
+  districts  District[]
+  projects   Project[]
+  enquiries  Enquiry[]
+}
+
+// 22. Nepal Geography - Districts
+model District {
+  id         String    @id
+  provinceId String
+  name       String    @unique
+  nepaliName String?
+
+  province   Province  @relation(fields: [provinceId], references: [id], onDelete: Cascade)
+  projects   Project[]
+  enquiries  Enquiry[]
+}
+
+// 23. Administrative Audit Trail
+model AuditLog {
+  id         String   @id @default(cuid())
+  userId     String
+  action     String
+  entityType String
+  entityId   String
+  details    String?  // JSON string of changes
+  ipAddress  String?
+  createdAt  DateTime @default(now())
+
+  user       User     @relation(fields: [userId], references: [id])
+}

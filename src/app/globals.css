@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #FFFFFF;
+  --foreground: #000000;
+  --surface: #F7F7F5;
+  --muted: #666666;
+  --muted-light: #777777;
+  --border: #E7E7E7;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Typography base */
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-montserrat), sans-serif;
+    min-height: 100vh;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-josefin), sans-serif;
+    letter-spacing: -0.01em;
+  }
+
+  /* Seamless Devanagari typography compatibility - matches sizes & fixes spacing gaps */
+  [lang="ne"] body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Devanagari", "Mukti", sans-serif;
+    line-height: 1.6;
+    letter-spacing: normal !important;
+    word-spacing: normal !important;
+  }
+
+  [lang="ne"] h1,
+  [lang="ne"] h2,
+  [lang="ne"] h3,
+  [lang="ne"] h4,
+  [lang="ne"] h5,
+  [lang="ne"] h6 {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Devanagari", sans-serif;
+    letter-spacing: normal !important;
+    word-spacing: normal !important;
+    line-height: 1.25;
+    font-weight: 500;
+  }
+
+  [lang="ne"] span,
+  [lang="ne"] p,
+  [lang="ne"] a,
+  [lang="ne"] button,
+  [lang="ne"] input,
+  [lang="ne"] select,
+  [lang="ne"] textarea {
+    letter-spacing: normal !important;
+  }
+
+  /* Disables English uppercase tracking gap when viewing in Nepali */
+  [lang="ne"] .tracking-widest,
+  [lang="ne"] .tracking-wider,
+  [lang="ne"] .tracking-\[0\.25em\],
+  [lang="ne"] .tracking-\[0\.2em\],
+  [lang="ne"] .tracking-\[0\.3em\] {
+    letter-spacing: normal !important;
+  }
+
+  .font-nepali {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Devanagari", sans-serif;
+    letter-spacing: normal !important;
+  }
+
+  /* WCAG 2.2 AA Focus Indicators */
+  :focus-visible {
+    outline: 2px solid #000000;
+    outline-offset: 2px;
+  }
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Selection style */
+::selection {
+  background-color: #000000;
+  color: #FFFFFF;
+}
