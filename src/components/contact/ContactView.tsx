@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { Phone, MessageSquare, Mail, MapPin } from "lucide-react";
 
@@ -27,8 +28,18 @@ export function ContactView({
   return (
     <div className="w-full bg-background text-foreground">
       {/* SECTION A — Sophisticated Contact Hero */}
-      <section className="py-20 lg:py-28 bg-surface border-b border-border">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+      <section className="py-20 lg:py-28 bg-surface border-b border-border relative overflow-hidden">
+        {/* Subtle architectural brand watermark */}
+        <div className="absolute right-4 -top-8 w-80 h-52 opacity-[0.035] pointer-events-none select-none">
+          <Image
+            src="/brand/cat-head-mark.png"
+            alt=""
+            fill
+            className="object-contain"
+          />
+        </div>
+
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl space-y-6">
             <span className="text-xs uppercase tracking-widest font-mono text-muted">
               {locale === "ne" ? "सम्पर्क तथा परामर्श" : "Start Your Journey"}
@@ -185,8 +196,11 @@ export function ContactView({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
-            <div className="p-8 bg-background border border-border rounded space-y-4 relative">
-              <div className="w-10 h-10 rounded-full bg-surface border border-border flex items-center justify-center font-mono text-xs font-semibold text-foreground">
+            {/* Desktop connecting lines */}
+            <div className="hidden md:block absolute top-[32px] left-[calc(33.333%-16px)] w-[calc(33.333%+32px)] border-t border-dashed border-border z-0" aria-hidden="true" />
+            <div className="hidden md:block absolute top-[32px] left-[calc(66.666%-16px)] w-[calc(33.333%+32px)] border-t border-dashed border-border z-0" aria-hidden="true" />
+            <div className="p-8 bg-background border border-border rounded-sm space-y-4 relative z-10">
+              <div className="w-10 h-10 rounded-sm bg-surface border border-border flex items-center justify-center font-mono text-xs font-semibold text-foreground">
                 01
               </div>
               <h3 className="text-lg font-heading font-medium text-foreground">{t("contact.nextStep1Title")}</h3>
@@ -195,8 +209,8 @@ export function ContactView({
               </p>
             </div>
 
-            <div className="p-8 bg-background border border-border rounded space-y-4 relative">
-              <div className="w-10 h-10 rounded-full bg-surface border border-border flex items-center justify-center font-mono text-xs font-semibold text-foreground">
+            <div className="p-8 bg-background border border-border rounded-sm space-y-4 relative z-10">
+              <div className="w-10 h-10 rounded-sm bg-surface border border-border flex items-center justify-center font-mono text-xs font-semibold text-foreground">
                 02
               </div>
               <h3 className="text-lg font-heading font-medium text-foreground">{t("contact.nextStep2Title")}</h3>
@@ -205,8 +219,8 @@ export function ContactView({
               </p>
             </div>
 
-            <div className="p-8 bg-background border border-border rounded space-y-4 relative">
-              <div className="w-10 h-10 rounded-full bg-surface border border-border flex items-center justify-center font-mono text-xs font-semibold text-foreground">
+            <div className="p-8 bg-background border border-border rounded-sm space-y-4 relative z-10">
+              <div className="w-10 h-10 rounded-sm bg-surface border border-border flex items-center justify-center font-mono text-xs font-semibold text-foreground">
                 03
               </div>
               <h3 className="text-lg font-heading font-medium text-foreground">{t("contact.nextStep3Title")}</h3>

@@ -1,19 +1,33 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
+
+export { StudioLocation } from "./StudioLocation";
 
 export function BrandIntro() {
   const { t } = useLanguage();
 
   return (
-    <section className="py-24 lg:py-32 bg-background border-b border-border">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+    <section className="py-28 lg:py-36 bg-background border-b border-border relative overflow-hidden">
+      {/* Subtle architectural brand watermark */}
+      <div className="absolute -right-16 -bottom-16 w-96 h-64 opacity-[0.035] pointer-events-none select-none">
+        <Image
+          src="/brand/cat-head-mark.png"
+          alt=""
+          fill
+          className="object-contain"
+        />
+      </div>
+
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           <div className="lg:col-span-5 space-y-4">
             <span className="text-xs uppercase tracking-[0.25em] font-medium text-muted font-heading">
               {t("home.introOverline")}
             </span>
+            <div className="w-12 h-px bg-border" />
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-light font-heading tracking-tight text-foreground leading-[1.15]">
               {t("home.introHeading")}
             </h2>
@@ -63,7 +77,7 @@ export function ServicesRows({ services }: { services: any[] }) {
   };
 
   return (
-    <section className="py-24 lg:py-32 bg-surface border-b border-border">
+    <section className="py-28 lg:py-36 bg-surface border-b border-border">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="max-w-2xl mb-16 space-y-4">
           <span className="text-xs uppercase tracking-[0.25em] font-medium text-muted font-heading">
@@ -143,7 +157,7 @@ export function FeaturedProjects({ projects }: { projects: any[] }) {
   const { t } = useLanguage();
 
   return (
-    <section className="py-24 lg:py-32 bg-background border-b border-border">
+    <section className="py-28 lg:py-36 bg-background border-b border-border">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
           <div className="space-y-4 max-w-2xl">
@@ -221,7 +235,7 @@ export function ProcessSteps() {
   const activeSteps = locale === "ne" ? stepsNe : stepsEn;
 
   return (
-    <section className="py-24 lg:py-32 bg-surface border-b border-border">
+    <section className="py-28 lg:py-36 bg-surface border-b border-border">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="max-w-2xl mb-16 space-y-4">
           <span className="text-xs uppercase tracking-[0.25em] font-medium text-muted font-heading">
@@ -236,13 +250,13 @@ export function ProcessSteps() {
           {activeSteps.map((st) => (
             <div
               key={st.step}
-              className="p-6 bg-background border border-border flex flex-col justify-between space-y-6"
+              className="group p-6 bg-background border border-border flex flex-col justify-between space-y-6 hover:border-foreground/20 transition-colors"
             >
               <div className="space-y-4">
                 <span className="text-xs font-mono text-muted tracking-widest block border-b border-border pb-2">
                   {st.step}
                 </span>
-                <h3 className="text-lg font-normal font-heading text-foreground">
+                <h3 className="text-lg font-light font-heading text-foreground">
                   {st.title}
                 </h3>
                 <p className="text-xs sm:text-sm text-muted font-body leading-relaxed">
@@ -261,7 +275,7 @@ export function CalculatorPromo() {
   const { t } = useLanguage();
 
   return (
-    <section className="py-24 bg-foreground text-white border-b border-border">
+    <section className="py-28 lg:py-36 bg-foreground text-white border-b border-border">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-8 space-y-4">
@@ -293,7 +307,7 @@ export function InsightsPreview({ articles }: { articles: any[] }) {
   const { t, locale } = useLanguage();
 
   return (
-    <section className="py-24 lg:py-32 bg-background border-b border-border">
+    <section className="py-28 lg:py-36 bg-background border-b border-border">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
           <div className="space-y-4 max-w-2xl">
@@ -357,8 +371,18 @@ export function ClosingCTA() {
   const { t } = useLanguage();
 
   return (
-    <section className="py-24 lg:py-32 bg-surface">
-      <div className="max-w-4xl mx-auto px-6 text-center space-y-8">
+    <section className="py-28 lg:py-40 bg-surface relative overflow-hidden">
+      {/* Subtle architectural brand watermark */}
+      <div className="absolute left-1/2 -top-12 -translate-x-1/2 w-[500px] h-[300px] opacity-[0.03] pointer-events-none select-none">
+        <Image
+          src="/brand/cat-head-mark.png"
+          alt=""
+          fill
+          className="object-contain"
+        />
+      </div>
+
+      <div className="max-w-4xl mx-auto px-6 text-center space-y-8 relative z-10">
         <h2 className="text-3xl md:text-5xl font-light font-heading tracking-tight text-foreground">
           {t("home.closingHeading")}
         </h2>

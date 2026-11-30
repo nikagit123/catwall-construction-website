@@ -28,12 +28,32 @@
     color: var(--foreground);
     font-family: var(--font-montserrat), sans-serif;
     min-height: 100vh;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-josefin), sans-serif;
-    letter-spacing: -0.01em;
+    letter-spacing: 0;
+  }
+
+  h1 {
+    letter-spacing: -0.02em;
+    font-weight: 300;
+  }
+
+  /* Premium typographic details */
+  .overline-label {
+    font-family: var(--font-josefin), sans-serif;
+    font-size: 0.6875rem;
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #666666;
+  }
+
+  .section-divider {
+    width: 48px;
+    height: 1px;
+    background-color: #E7E7E7;
   }
 
   /* Seamless Devanagari typography compatibility - matches sizes & fixes spacing gaps */
@@ -79,6 +99,41 @@
   .font-nepali {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Devanagari", sans-serif;
     letter-spacing: normal !important;
+  }
+
+  /* Premium typographic details */
+  h1 {
+    letter-spacing: -0.02em;
+    font-weight: 300;
+  }
+
+  h2 {
+    letter-spacing: -0.015em;
+  }
+
+  /* Section overline labels — refined architectural feel */
+  .overline-label {
+    font-family: var(--font-josefin), sans-serif;
+    font-size: 0.6875rem; /* 11px */
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #666666;
+  }
+
+  /* Premium body paragraph styling */
+  .body-premium {
+    font-size: 1.0625rem; /* 17px */
+    line-height: 1.75;
+    color: #666666;
+  }
+
+  /* Thin horizontal rule divider */
+  .section-divider {
+    width: 48px;
+    height: 1px;
+    background-color: #E7E7E7;
+    margin: 1.5rem 0;
   }
 
   /* WCAG 2.2 AA Focus Indicators */

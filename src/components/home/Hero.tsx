@@ -3,7 +3,6 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 
 export interface HeroSlideItem {
@@ -25,21 +24,7 @@ interface HeroProps {
 export function Hero({ slides }: HeroProps) {
   const { t, locale } = useLanguage();
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(true);
-  const [isHovered, setIsHovered] = useState(false);
-  const [isFocused, setIsFocused] = useState(false);
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
-
-  // Check reduced motion preference
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setPrefersReducedMotion(mediaQuery.matches);
-
-    const listener = (e: MediaQueryListEvent) => setPrefersReducedMotion(e.matches);
-    mediaQuery.addEventListener("change", listener);
-    return () => mediaQuery.removeEventListener("change", listener);
-  }, []);
 
   const total = slides.length;
 
@@ -53,21 +38,18 @@ export function Hero({ slides }: HeroProps) {
     setCurrentIndex((prev) => (prev - 1 + total) % total);
   }, [total]);
 
-  // Autoplay effect - exactly 3000ms (3 seconds) per slide
+  // Pure automatic rotation - uninterrupted 4 seconds (4000ms)
   useEffect(() => {
-    if (!isPlaying || isHovered || isFocused || prefersReducedMotion || total <= 1) {
-      if (timerRef.current) clearInterval(timerRef.current);
-      return;
-    }
+    if (total <= 1) return;
 
     timerRef.current = setInterval(() => {
       nextSlide();
-    }, 3000);
+    }, 4000);
 
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
-  }, [isPlaying, isHovered, isFocused, prefersReducedMotion, total, nextSlide]);
+  }, [total, nextSlide]);
 
   // Keyboard navigation
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -82,13 +64,13 @@ export function Hero({ slides }: HeroProps) {
 
   if (!slides || total === 0) {
     return (
-      <section className="relative w-full h-[85vh] min-h-[550px] bg-foreground flex items-center justify-center text-background px-6">
+      <section className="relative w-full h-[calc(100vh-5rem)] min-h-[600px] bg-foreground flex items-center justify-center text-background px-6">
         <div className="max-w-4xl text-center space-y-6">
           <h1 className="text-4xl sm:text-6xl md:text-7xl font-light font-heading tracking-tight">
             Building Spaces. Creating Legacies.
           </h1>
-          <p className="text-base sm:text-lg text-muted-light font-body max-w-2xl mx-auto">
-            Build Your Dreams
+          <p className="text-base sm:text-lg text-white font-body max-w-2xl mx-auto">
+            Construction &amp; Interiors — Nepal
           </p>
         </div>
       </section>
@@ -97,14 +79,10 @@ export function Hero({ slides }: HeroProps) {
 
   return (
     <section
-      className="relative w-full h-[85vh] min-h-[550px] max-h-[850px] overflow-hidden bg-foreground text-background"
+      className="relative w-full h-[calc(100vh-5rem)] min-h-[600px] overflow-hidden bg-foreground text-background"
       aria-roledescription="carousel"
       aria-label="Hero Showcase"
       onKeyDown={handleKeyDown}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      onFocus={() => setIsFocused(true)}
-      onBlur={() => setIsFocused(false)}
       tabIndex={0}
     >
       {/* Visual Slides with 500-600ms crossfade and subtle cinematic zoom */}
@@ -125,19 +103,20 @@ export function Hero({ slides }: HeroProps) {
                 alt={slide.altText || slide.headline}
                 fill
                 priority={index === 0}
+                quality={95}
                 sizes="100vw"
                 className={`object-cover transition-transform duration-1000 ease-out ${
-                  isActive ? "scale-105" : "scale-100"
+                  isActive ? "scale-[1.01]" : "scale-100"
                 }`}
               />
-              {/* Refined gradient scrim */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/30" />
+              {/* Refined gradient scrim - clear upper image, text protection at bottom */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 via-45% to-transparent pointer-events-none" />
             </div>
 
             {/* Content Container with staggered subtle reveal */}
             <div className="relative z-20 h-full max-w-7xl mx-auto px-6 lg:px-8 flex flex-col justify-end pb-24 md:pb-32">
               <div className="max-w-3xl space-y-6">
-                <span className="inline-block text-xs uppercase tracking-widest font-mono text-muted-light">
+                <span className="inline-block text-xs uppercase tracking-widest font-mono text-white/95 font-medium drop-shadow-sm">
                   {t("hero.tagline")}
                 </span>
                 <h1 className="text-4xl sm:text-6xl md:text-7xl font-light font-heading tracking-tight text-white leading-[1.08] transition-transform duration-500 ease-out">
@@ -168,9 +147,8 @@ export function Hero({ slides }: HeroProps) {
         );
       })}
 
-      {/* Slide Indicators & Navigation Controls */}
-      <div className="absolute z-30 bottom-8 left-0 right-0 max-w-7xl mx-auto px-6 lg:px-8 flex items-center justify-between">
-        {/* Indicators */}
+      {/* Slide Indicators */}
+      <div className="absolute z-30 bottom-8 left-0 right-0 max-w-7xl mx-auto px-6 lg:px-8 flex items-center">
         <div className="flex items-center space-x-2">
           {slides.map((_, index) => (
             <button
@@ -182,32 +160,6 @@ export function Hero({ slides }: HeroProps) {
               }`}
             />
           ))}
-        </div>
-
-        {/* Carousel Playback and Arrow Buttons */}
-        <div className="flex items-center space-x-3 bg-black/40 backdrop-blur-sm p-1 rounded border border-white/10">
-          <button
-            onClick={() => setIsPlaying((prev) => !prev)}
-            aria-label={isPlaying ? "Pause automatic slide rotation" : "Play automatic slide rotation"}
-            className="p-2 text-white/80 hover:text-white transition-colors"
-          >
-            {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
-          </button>
-          <div className="w-[1px] h-4 bg-white/20" />
-          <button
-            onClick={prevSlide}
-            aria-label="Previous slide"
-            className="p-2 text-white/80 hover:text-white transition-colors"
-          >
-            <ChevronLeft className="w-4 h-4" />
-          </button>
-          <button
-            onClick={nextSlide}
-            aria-label="Next slide"
-            className="p-2 text-white/80 hover:text-white transition-colors"
-          >
-            <ChevronRight className="w-4 h-4" />
-          </button>
         </div>
       </div>
     </section>

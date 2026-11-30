@@ -63,6 +63,9 @@ Current phase: Project Complete (All 10 Phases Verified)   Overall: 39 / 39 veri
 | 2026-11-27 | F-037 | Security headers (CSP, HSTS, X-Frame-Options, X-Content-Type) in Next.js config | `npm run build` passed with security headers active |
 | 2026-11-27 | F-038 | End-to-end user smoke journey across core public routes and calculator | `npx playwright test tests/e2e/smoke.spec.ts` passed, 1 test |
 | 2026-11-27 | F-039 | Final QA review, full test suite, lint, typecheck, build, and requirements audit | All 12 ACs in docs/01-requirements.md verified; lint, types, tests, build clean |
+| 2026-11-28 | F-040 | Dynamic Admin CMS Audit & Full Implementation | Full interactive CRUD for Hero Slides, Projects & Case Studies, Blog & Insights, Site Settings, MediaPicker integration, bilingual support, and Next.js cache revalidation | `npm run build` and `npm run test` passed cleanly with dynamic server endpoints |
+| 2026-11-29 | F-041 | Enquiry Multipart Form & File Attachment Handler | Fixed `req.json()` on FormData causing `No number after minus sign in JSON` error; added complete multipart parsing, upload validation, DB attachment linkage and response resilience | `npm run test -- tests/unit/enquiry.test.ts` passed (4/4), `npm run build` passed |
+| 2026-11-29 | F-042 | ChatBot Sales Q&A Expansion & Typography Refinement | Expanded CAT BOT with 7 new consultative sales intents (site visit, timeline, supervision, warranty, payment milestones, company profile, gratitude); polished typography and section breathing room | `npm run test -- tests/unit/chatbot.test.ts` passed (9/9), full 40/40 test suite clean |
 | 2026-11-27 | F-025 | Email notifications dispatcher (Nodemailer) with fault-tolerant non-blocking delivery | `npm run test -- tests/unit/email.test.ts` passed, 1 test |
 
 ## In progress

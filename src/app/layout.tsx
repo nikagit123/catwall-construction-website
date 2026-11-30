@@ -3,7 +3,7 @@ import localFont from "next/font/local";
 import { SkipLink } from "@/components/layout/SkipLink";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
+import { ChatbotWidget } from "@/components/layout/ChatbotWidget";
 import { LanguageProvider } from "@/lib/i18n/LanguageContext";
 import "./globals.css";
 
@@ -80,7 +80,7 @@ export default function RootLayout({
             {children}
           </main>
           <Footer />
-          <WhatsAppButton />
+          <ChatbotWidget whatsappNumber="+977 9824000053" />
         </LanguageProvider>
       </body>
     </html>

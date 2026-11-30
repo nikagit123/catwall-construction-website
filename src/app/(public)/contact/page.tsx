@@ -38,9 +38,7 @@ export default async function ContactPage() {
   const whatsappUrl = `https://wa.me/977${whatsappNum}?text=${whatsappText}`;
   const officeAddress = settings?.officeAddress || "Kathmandu, Nepal";
   const emailAddr = settings?.email || "info@catwall.com.np";
-  const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    "CATWALL Construction " + officeAddress
-  )}`;
+  const googleMapsUrl = "https://maps.app.goo.gl/Xub3oaZRFrMjXfS39";
 
   return (
     <ContactView

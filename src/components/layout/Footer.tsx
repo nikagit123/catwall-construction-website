@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 
@@ -11,19 +12,31 @@ export function Footer() {
     <footer className="w-full bg-surface border-t border-border mt-auto">
       <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16 lg:py-24">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
-          {/* Column 1: Brand & Tagline */}
+          {/* Column 1: Brand & Tagline with Exact Logo */}
           <div className="space-y-4">
             <Link
               href="/"
-              className="inline-block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+              className="inline-flex items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black group"
             >
+              <div className="relative w-12 h-8 transition-transform duration-200 group-hover:scale-105">
+                <Image
+                  src="/brand/cat-head-mark.png"
+                  alt="CATWALL Logo"
+                  fill
+                  className="object-contain"
+                />
+              </div>
               <span className="font-heading text-2xl font-light tracking-[0.25em] text-foreground uppercase">
                 {t("common.brandName")}
               </span>
             </Link>
-            <p className="text-xs uppercase tracking-[0.25em] text-muted font-medium">
-              {t("common.tagline")}
-            </p>
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-px bg-border" aria-hidden="true" />
+              <p className="text-xs uppercase tracking-[0.25em] text-muted font-medium">
+                Construction &amp; Interiors
+              </p>
+              <div className="w-8 h-px bg-border" aria-hidden="true" />
+            </div>
             <p className="text-sm text-muted leading-relaxed max-w-sm pt-2">
               {t("footer.description")}
             </p>

@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import Image from "next/image";
 import { Menu, X } from "lucide-react";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
@@ -51,17 +52,28 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 w-full bg-background border-b border-border">
       <div className="max-w-7xl mx-auto px-6 lg:px-8 h-20 flex items-center justify-between">
-        {/* Brand Lockup */}
+        {/* Brand Lockup using Exact Uploaded Logo */}
         <Link
           href="/"
-          className="flex flex-col group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+          className="flex items-center gap-3 group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
         >
-          <span className="font-heading text-xl md:text-2xl font-light tracking-[0.25em] text-foreground uppercase">
-            CATWALL
-          </span>
-          <span className="text-[9px] tracking-[0.3em] uppercase text-muted font-body">
-            Build Your Dreams
-          </span>
+          <div className="relative w-12 h-8 transition-transform duration-200 group-hover:scale-105">
+            <Image
+              src="/brand/cat-head-mark.png"
+              alt="CATWALL Logo"
+              fill
+              className="object-contain"
+              priority
+            />
+          </div>
+          <div className="flex flex-col">
+            <span className="font-heading text-xl md:text-2xl font-light tracking-[0.25em] text-foreground uppercase">
+              CATWALL
+            </span>
+            <span className="text-[8px] md:text-[9px] tracking-[0.35em] uppercase text-muted font-body">
+              Construction &amp; Interiors
+            </span>
+          </div>
         </Link>
 
         {/* Desktop 5-Item Navigation */}
@@ -154,7 +166,7 @@ export function Header() {
               onClick={() => setIsOpen(false)}
               className="w-full inline-flex items-center justify-center px-6 py-4 text-xs font-medium uppercase tracking-[0.2em] text-white bg-foreground hover:bg-neutral-800 transition-colors rounded-none"
             >
-              Start Your Project
+              {t("nav.startProject")}
             </Link>
           </div>
         </div>

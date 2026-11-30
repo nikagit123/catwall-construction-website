@@ -14,6 +14,7 @@ import {
   CalculatorPromo,
   InsightsPreview,
   ClosingCTA,
+  StudioLocation,
 } from "@/components/home/HomeSections";
 
 export const revalidate = 3600; // ISR 1 hour
@@ -57,6 +58,9 @@ export default async function HomePage() {
 
       {/* 8. Closing Call-To-Action */}
       <ClosingCTA />
+
+      {/* 9. Studio & Office Location Map */}
+      <StudioLocation />
     </div>
   );
 }
